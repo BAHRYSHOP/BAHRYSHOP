@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثبت سفارش - BAHRY,SHOP</title>
+
+<style>
+body{
+    margin:0;
+    font-family:tahoma,sans-serif;
+    background:#06153d;
+    color:white;
+}
+
+.page{
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+}
+
+.logo-box{
+    text-align:center;
+    margin-top:20px;
+    margin-bottom:30px;
+}
+
+.logo-icon{
+    font-size:50px;
+}
+
+.logo{
+    font-size:48px;
+    font-weight:bold;
+    color:#FFD700;
+    text-shadow:0 0 20px #FFD700;
+}
+
+.subtitle{
+    color:#ddd;
+    margin-top:10px;
+}
+
+.form-box{
+    background:#1f2947;
+    border-radius:20px;
+    padding:25px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input,
+select,
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    box-sizing:border-box;
+    font-size:16px;
+}
+
+button{
+    background:#FFD700;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="logo-box">
+        <div class="logo-icon">👑</div>
+        <div class="logo">BAHRY,SHOP</div>
+        <div class="subtitle">ثبت سفارش</div>
+    </div>
+
+    <div class="form-box">
+
+        <h2>📝 اطلاعات سفارش</h2>
+
+        <input
+            type="text"
+            id="playerid"
+            placeholder="Player ID">
+
+        <input
+            type="text"
+            id="uid"
+            placeholder="نام کاربری (اختیاری)">
+
+        <select id="package">
+            <option value="110 + 26 💎 | 112,700 تومان">
+                💎 110 + 26 - 112,700 تومان
+            </option>
+
+            <option value="200 + 16 💎 | 247,000 تومان">
+                💎 200 + 16 - 247,000 تومان
+            </option>
+
+            <option value="350 💎 | 477,000 تومان">
+                💎 350 - 477,000 تومان
+            </option>
+        </select>
+
+        <button onclick="sendOrder()">
+            ادامه و پرداخت
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+function sendOrder(){
+
+    let playerid = document.getElementById("playerid").value;
+    let uid = document.getElementById("uid").value;
+    let pack = document.getElementById("package").value;
+
+    if(playerid.trim()==""){
+        alert("لطفاً Player ID را وارد کنید.");
+        return;
+    }
+
+    let text =
+`سلام وقت بخیر 🌹
+
+🆔 Player ID: ${playerid}
+👤 نام کاربری: ${uid || "ثبت نشده"}
+💎 پکیج: ${pack}
+
+لطفاً سفارش من را بررسی کنید.`;
+
+    window.location.href =
+    "https://wa.me/989932240843?text=" +
+    encodeURIComponent(text);
+}
+</script>
+
+</body>
+</html>
